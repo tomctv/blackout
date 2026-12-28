@@ -22,7 +22,7 @@
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*"],
-      "js": ["site.js", "content.js"],
+      "js": ["site.js", "surfaces.js", "content.js"],
       "css": ["content.css"],
       "run_at": "document_start"
     }

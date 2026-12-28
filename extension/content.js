@@ -5,6 +5,12 @@ function render(enabled) {
   root.toggleAttribute("data-blackout", Boolean(enabled));
   root.removeAttribute("data-blackout-fill");
   fillBackground();
+
+  if (enabled) {
+    watchSurfaces();
+  } else {
+    unwatchSurfaces();
+  }
 }
 
 /**
