@@ -1,0 +1,27 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check extension and tag
+        run: node scripts/check.mjs "$GITHUB_REF_NAME"
+
+      - name: Package extension
+        run: |
+          cp -R extension blackout
+          zip -r "blackout-$GITHUB_REF_NAME.zip" blackout
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "blackout-$GITHUB_REF_NAME.zip" --verify-tag --generate-notes
