@@ -1,68 +1,127 @@
+/* Colors match the menus of Brave. */
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
+  --background: light-dark(#fff, #191c20);
+  --hover: light-dark(#f0f0f3, #313337);
+  --separator: light-dark(#dcdde1, #4a5365);
+  --text: light-dark(#1c1d1f, #e8e8ea);
+  --text-secondary: light-dark(#6a6c72, #9a9ba1);
+  --switch-off: light-dark(#8e9098, #6c6f78);
+  --switch-on: light-dark(#6d4aff, #8b6cff);
+  --icon-on: light-dark(#6d4aff, #a78bfa);
 }
 
 body {
-  width: 240px;
+  width: 256px;
   margin: 0;
-  padding: 16px;
-  box-sizing: border-box;
-  background: #111;
-  color: #f5f5f5;
-  font: 14px/1.4 system-ui, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  font: 13px/1.35 system-ui, sans-serif;
+  cursor: default;
+  user-select: none;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--separator);
 }
 
 h1 {
-  margin: 0 0 12px;
-  font-size: 16px;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+#version {
+  color: var(--text-secondary);
+  font-size: 11px;
 }
 
 label {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  cursor: pointer;
+  gap: 13px;
+  margin: 5px;
+  padding: 5px 13px;
+  border-radius: 8px;
 }
 
-label:has(:disabled) {
-  cursor: default;
+label:hover:has(:enabled) {
+  background: var(--hover);
+}
+
+svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke-linejoin: round;
+}
+
+.moon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+}
+
+.star {
+  display: none;
+  fill: var(--icon-on);
+}
+
+label:has(:checked) .moon {
+  fill: var(--icon-on);
+  stroke: var(--icon-on);
+  stroke-width: 1.4;
+}
+
+label:has(:checked) .star {
+  display: inline;
+}
+
+.text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
 }
 
 #site {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  color: #b3b3b3;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 #toggle {
   appearance: none;
   flex: none;
-  width: 40px;
-  height: 24px;
+  width: 34px;
+  height: 20px;
   margin: 0;
-  padding: 3px;
+  padding: 2px;
   box-sizing: border-box;
-  border-radius: 12px;
-  background: #6b6b6b;
-  cursor: inherit;
+  border-radius: 10px;
+  background: var(--switch-off);
 }
 
 #toggle::before {
   content: "";
   display: block;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: #fff;
 }
 
 #toggle:checked {
-  background: #7c5cff;
+  background: var(--switch-on);
 }
 
 #toggle:checked::before {
-  translate: 16px;
+  translate: 14px;
 }
 
 #toggle:disabled {
@@ -70,6 +129,6 @@ label:has(:disabled) {
 }
 
 #toggle:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
