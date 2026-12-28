@@ -17,7 +17,7 @@ node scripts/check.mjs
 scripts/check-commits.sh origin/main HEAD
 ```
 
-The icons in `extension/icons` are exported from `assets/icon.svg`, because Chromium doesn't support SVG icons in the manifest.
+The PNG icons in `extension/icons` are exported from the SVG files in `assets`, because Chromium doesn't support SVG icons for extensions. `icon` is used on the extensions page. The others are used in the toolbar: `on` and `off` are the states, `dark` and `light` the browser themes they are made for.
 
 ## Pull requests
 

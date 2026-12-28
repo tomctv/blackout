@@ -1,5 +1,6 @@
 const key = siteKey(location.hostname);
 const root = document.documentElement;
+const darkTheme = matchMedia("(prefers-color-scheme: dark)");
 
 function render(enabled) {
   root.toggleAttribute("data-blackout", Boolean(enabled));
@@ -11,6 +12,19 @@ function render(enabled) {
   } else {
     unwatchSurfaces();
   }
+
+  updateIcon();
+}
+
+/** Asks background.js to show the state of this page in the toolbar. */
+function updateIcon() {
+  // A page loaded in advance isn't in the tab yet.
+  if (document.prerendering) return;
+
+  chrome.runtime.sendMessage({
+    enabled: root.hasAttribute("data-blackout"),
+    darkToolbar: darkTheme.matches,
+  });
 }
 
 /**
@@ -35,6 +49,9 @@ restore();
 // The site's stylesheets may not be loaded yet when the setting is restored.
 document.addEventListener("DOMContentLoaded", fillBackground);
 window.addEventListener("load", fillBackground);
+
+darkTheme.addEventListener("change", updateIcon);
+document.addEventListener("prerenderingchange", updateIcon);
 
 // Update open tabs as soon as the popup changes the setting.
 chrome.storage.onChanged.addListener((changes, area) => {

@@ -9,13 +9,18 @@ const extension = join(root, "extension");
 const errors = [];
 
 const manifest = JSON.parse(readFileSync(join(extension, "manifest.json"), "utf8"));
-const { version, action, icons, content_scripts: contentScripts } = manifest;
+const { version, action, background, icons, content_scripts: contentScripts } = manifest;
 
 if (manifest.manifest_version !== 3) errors.push("manifest_version must be 3");
 if (!/^\d+\.\d+\.\d+$/.test(version)) errors.push(`Invalid version: ${version}`);
 
 const popup = readFileSync(join(extension, action.default_popup), "utf8");
+const toolbarIcons = ["on", "off"].flatMap((state) =>
+  ["dark", "light"].flatMap((theme) => [16, 32].map((size) => `icons/${state}-${theme}-${size}.png`)),
+);
 const files = new Set([
+  background.service_worker,
+  ...toolbarIcons,
   ...Object.values(icons),
   ...Object.values(action.default_icon),
   ...contentScripts.flatMap(({ js, css }) => [...js, ...css]),
