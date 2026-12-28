@@ -4,6 +4,8 @@ A minimal browser extension that adds a dark theme to websites that don't have o
 
 Click the icon, flip the switch, and the current site turns dark. Blackout remembers your choice for each site.
 
+The icon shows the state of the current tab: an outlined moon when Blackout is off, a purple moon with a star when it's on.
+
 It works in Brave and other Chromium-based browsers, such as Chrome and Edge.
 
 ## Install
@@ -37,9 +39,9 @@ A site is identified by its hostname, ignoring `www.`. Subdomains are separate s
 | --- | --- |
 | Access to all websites | Apply the dark theme on the sites you choose |
 | `activeTab` | Show the current site in the popup |
-| `storage` | Remember the sites where dark mode is on |
+| `storage` | Remember the sites where dark mode is on, and whether the browser theme is dark |
 
-Blackout doesn't collect or send any data. The list of sites stays in your browser.
+Blackout doesn't collect or send any data. Everything it saves stays in your browser.
 
 ## Known limitations
 
