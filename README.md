@@ -27,6 +27,8 @@ Extensions installed this way don't update automatically.
 
 Blackout inverts the colors of the page with a CSS filter, then inverts images and videos again so that they look natural.
 
+Large areas that are already dark, such as headers, footers and selected items, are also inverted again. They stay dark, in a slightly lighter shade than the page, so that they still stand out.
+
 A site is identified by its hostname, ignoring `www.`. Subdomains are separate sites: `mail.example.com` and `docs.example.com` have their own settings.
 
 ## Permissions and privacy
@@ -43,6 +45,7 @@ Blackout doesn't collect or send any data. The list of sites stays in your brows
 
 - Colors are approximate, and very saturated colors in images can look muted.
 - Turning Blackout on for a site that is already dark makes it light.
+- Small dark elements, such as buttons, turn light. So do dark areas that contain elements fixed to the window, because keeping them dark would break their position.
 - CSS background images and embedded content, such as videos in iframes, may look inverted.
 - Pages may briefly flash white while loading.
 - Extensions can't run on browser pages or on the Chrome Web Store.

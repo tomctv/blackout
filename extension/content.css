@@ -27,6 +27,46 @@ html[data-blackout] :is(img, video) {
   filter: invert(1) hue-rotate(180deg) !important;
 }
 
+/* Areas marked by surfaces.js are inverted a second time to keep their tone.
+   Inverting slightly less than 100% turns black into a dark gray, so that they
+   still stand out from the black page. */
+html[data-blackout] [data-blackout-surface~="dark"] {
+  filter: invert(0.92) hue-rotate(180deg) !important;
+}
+
+/* The lighter shade would spread to everything inside: skip it around videos and
+   in dark areas that are just a frame for light panels. */
+html[data-blackout] [data-blackout-surface~="dark"]:has(video),
+html[data-blackout] [data-blackout-surface~="frame"],
+html[data-blackout] [data-blackout-surface="light"] {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Bring areas with an open menu to the front, together with the menu. */
+html[data-blackout] [data-blackout-raise] {
+  z-index: attr(data-blackout-raise type(<integer>)) !important;
+}
+
+html[data-blackout] [data-blackout-static] {
+  position: relative !important;
+  inset: auto !important;
+}
+
+/* Dark areas already restore the colors of the media they contain. */
+html[data-blackout] [data-blackout-surface~="dark"] :is(img, video) {
+  filter: none !important;
+}
+
+html[data-blackout] [data-blackout-surface="light"] :is(img, video) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Dark modals, popovers and fullscreen elements are outside the page filter:
+   they are already dark. */
+html[data-blackout] [data-blackout-surface~="dark"]:is(dialog:modal, :popover-open, :fullscreen) {
+  filter: none !important;
+}
+
 /* Fullscreen media is outside the page filter: there is nothing to restore. */
 html[data-blackout] :is(img, video, iframe):fullscreen {
   filter: none !important;
