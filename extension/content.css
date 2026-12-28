@@ -1,0 +1,33 @@
+/* Give pages without a background a white one, so that it turns black.
+   :where() has no specificity: a background set by the site always wins. */
+:where(html[data-blackout]) {
+  background-color: #fff;
+}
+
+/* Set by content.js when the site makes its root transparent. */
+html[data-blackout-fill] {
+  background-color: #fff !important;
+}
+
+/* Invert the page, then rotate the hues back so that blue stays blue.
+   Modals, popovers and fullscreen elements are painted above the page, outside
+   its filter, so they need their own. */
+html[data-blackout],
+html[data-blackout] :is(dialog:modal, :popover-open, :fullscreen) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Use the light variant of sites that adapt to the system theme. */
+html[data-blackout] {
+  color-scheme: light !important;
+}
+
+/* Invert media a second time to restore its original colors. */
+html[data-blackout] :is(img, video) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Fullscreen media is outside the page filter: there is nothing to restore. */
+html[data-blackout] :is(img, video, iframe):fullscreen {
+  filter: none !important;
+}
