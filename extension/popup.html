@@ -8,9 +8,19 @@
     <script src="popup.js" defer></script>
   </head>
   <body>
-    <h1>Blackout</h1>
+    <header>
+      <h1>Blackout</h1>
+      <span id="version"></span>
+    </header>
     <label>
-      <span id="site"></span>
+      <svg viewBox="0.8 1.3 21.5 21.5" aria-hidden="true">
+        <path class="moon" d="M8.8 2.6A9.6 9.6 0 1 0 20.6 14.4A8.7 8.7 0 0 1 8.8 2.6Z" />
+        <path class="star" d="M17.8 2Q18.4 5.4 22 6.2Q18.4 7 17.8 10.4Q17.2 7 13.6 6.2Q17.2 5.4 17.8 2Z" />
+      </svg>
+      <span class="text">
+        <span>Dark mode</span>
+        <span id="site"></span>
+      </span>
       <input id="toggle" type="checkbox" role="switch" aria-label="Dark mode" aria-describedby="site" disabled />
     </label>
   </body>
